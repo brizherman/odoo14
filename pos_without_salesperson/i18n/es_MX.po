@@ -1,0 +1,26 @@
+msgid ""
+msgstr ""
+"Language: es_MX\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: pos_without_salesperson
+#: model:ir.model.fields,field_description:pos_without_salesperson.field_pos_config__salesperson_selection_enabled
+msgid "Require a salesperson"
+msgstr "Solicitar vendedor"
+
+#. module: pos_without_salesperson
+#: model:ir.model.fields,help:pos_without_salesperson.field_pos_config__salesperson_selection_enabled
+msgid "Show the salesperson button and require a salesperson at checkout."
+msgstr "Muestra el botón Vendedor y exige seleccionar un vendedor al cobrar."
+
+#. module: pos_without_salesperson
+#. openerp-web
+#: code:addons/pos_without_salesperson/static/src/js/salesperson_selection.js:0
+msgid "Salesperson required"
+msgstr "Vendedor obligatorio"
+
+#. module: pos_without_salesperson
+#. openerp-web
+#: code:addons/pos_without_salesperson/static/src/js/salesperson_selection.js:0
+msgid "Please select a salesperson before validating the order."
+msgstr "Selecciona un vendedor antes de validar la venta."

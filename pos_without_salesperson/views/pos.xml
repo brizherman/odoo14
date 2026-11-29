@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pos_assets" inherit_id="odf_pos_salesperson.assets">
+        <xpath expr="//script[@src='/odf_pos_salesperson/static/src/js/PaymentScreen.js']" position="replace"/>
+        <xpath expr="//script[@src='/odf_pos_salesperson/static/src/js/SalespersonButton.js']" position="after">
+            <script type="text/javascript" src="/pos_without_salesperson/static/src/js/salesperson_selection.js"/>
+        </xpath>
+    </template>
+
+    <record id="pos_config_form" model="ir.ui.view">
+        <field name="name">pos.config.form.without.salesperson.selection</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="odf_pos_salesperson.pos_config_form_view_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('o_setting_box')][.//field[@name='pos_salesperson_ids']]" position="replace">
+                <div class="col-12 col-lg-6 o_setting_box">
+                    <div class="o_setting_left_pane">
+                        <field name="salesperson_selection_enabled"/>
+                    </div>
+                    <div class="o_setting_right_pane">
+                        <label for="salesperson_selection_enabled"/>
+                        <div class="content-group mt16"
+                             attrs="{'invisible': [('salesperson_selection_enabled', '=', False)]}">
+                            <label for="pos_salesperson_ids"/>
+                            <field name="pos_salesperson_ids" widget="many2many_tags"
+                                   attrs="{'required': [('salesperson_selection_enabled', '=', True)]}"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
